@@ -1,0 +1,251 @@
+{% extends 'layout.html' %}
+{% block body %}
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap');
+
+body{
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    background: linear-gradient(120deg,#dcedc8,#a5d6a7);
+}
+
+/* HERO */
+.hero{
+    background: linear-gradient(to right,#1b5e20,#66bb6a);
+    color:white;
+    padding:90px 20px 70px;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:44px;
+    font-weight:700;
+    font-family:'Poppins', sans-serif;
+    color:#fff8e1; /* cream gold */
+    letter-spacing:1px;
+}
+
+.hero p{
+    font-size:20px;
+    margin-top:12px;
+}
+
+/* Welcome text */
+.welcome-en{
+    font-family:'Poppins', sans-serif;
+    font-weight:600;
+    color:#ffffff;
+}
+
+.welcome-hi{
+    font-family:'Noto Sans Devanagari', sans-serif;
+    font-weight:600;
+    color:#fff59d; /* soft yellow */
+    font-size:22px;
+}
+
+/* SECTION */
+.section{
+    padding:60px 0;
+}
+
+.section-title{
+    text-align:center;
+    font-size:32px;
+    font-weight:700;
+    color:#1b5e20;
+    margin-bottom:40px;
+}
+
+/* CARDS */
+.card{
+    border:none;
+    border-radius:16px;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+    background:#fff;
+}
+
+.card h5{
+    font-weight:700;
+    color:#1b5e20;
+}
+
+.card p{
+    color:#333;
+    line-height:1.6;
+}
+
+/* FOOTER */
+.footer{
+    background:#1b5e20;
+    color:#fff;
+    padding:25px;
+    text-align:center;
+    font-size:18px;
+}
+</style>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Kheti Kaksha Blog</h1>
+    <p>
+        <span class="welcome-en">Welcome To Kheti Kaksha</span><br>
+        <span class="welcome-hi">आपका स्वागत है खेती कक्षा में</span>
+    </p>
+</div>
+
+<!-- FEATURED NEWS -->
+<div class="container section">
+    <h2 class="section-title">🌱 Featured News</h2>
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card p-4">
+                <h5>Iffco reduces NP fertiliser price</h5>
+                <p>
+                    Iffco reduces NP fertiliser price by ₹50 to ₹925 per bag,
+                    giving relief to farmers across India.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4">
+                <h5>Govt allows sugar export</h5>
+                <p>
+                    Government allows additional 3,675 tonnes of sugar
+                    export to UK under concessional duty quota.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4">
+                <h5>Mango production increase</h5>
+                <p>
+                    Mango production likely to jump by 4.24%
+                    according to the Agriculture Ministry.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- DISEASE BLOG -->
+<div class="container section">
+    <h2 class="section-title">🦠 Disease Blog</h2>
+
+    <div class="card p-4 mb-5">
+        <h5>Pepper Bell Bacterial Spot</h5>
+        <p>
+            Bacterial spot is one of the most devastating diseases of pepper and tomato.
+            The disease occurs worldwide where pepper and tomato are grown in warm,
+            moist areas. When it occurs soon after transplanting and weather conditions
+            remain favorable for disease development, the results are usually total crop loss.
+        </p>
+
+        <p>
+            <b>Symptoms:</b><br>
+            Small, yellow-green lesions on young leaves which usually appear deformed
+            and twisted or as dark, water-soaked, greasy-appearing lesions on older foliage.
+        </p>
+
+        <p>
+            <b>Treatment:</b><br>
+            1) Copper and Mancozeb spray.<br>
+            2) Actigard (Syngenta Crop Protection) and Quintec (Dow AgroSciences)
+            are also good preventives. A three to five-day schedule is adequate
+            for fungicide treatments in most cases.
+        </p>
+
+        <p>
+            <b>Prevention:</b><br>
+            Crop rotation can help prevent bacterial leaf spot.
+            Control of bacterial spot on greenhouse transplants is an essential
+            step for preventing spread of the leaf spot bacteria in the field.
+            Transplants with symptoms may be removed and destroyed or treated
+            with streptomycin.
+        </p>
+    </div>
+
+    <div class="card p-4 mb-5">
+        <h5>Potato Early Blight</h5>
+        <p>
+            Early blight of potato is caused by the fungal pathogen <i>Alternaria solani</i>.
+            The disease affects leaves, stems and tubers and can reduce yield,
+            tuber size, storability of tubers, quality of fresh-market and
+            processing tubers and marketability of the crop.
+        </p>
+
+        <p>
+            <b>Symptoms:</b><br>
+            Symptoms of early blight occur on fruit, stem and foliage of tomatoes
+            and stem, foliage and tubers of potatoes. Initial symptoms on leaves
+            appear as small 1–2 mm black or brown lesions and under conducive
+            environmental conditions the lesions enlarge and are often surrounded
+            by a yellow halo.
+        </p>
+
+        <p>
+            <b>Treatment:</b><br>
+            Trichoderma viride and <i>Pseudomonas fluorescens</i> are effective
+            against the disease. Protectant fungicides such as maneb,
+            mancozeb, chlorothalonil and triphenyl tin hydroxide are also effective.
+        </p>
+
+        <p>
+            <b>Prevention:</b><br>
+            Prevention by planting potato varieties that are resistant to the disease.
+            Late-maturing varieties are more resistant than early-maturing varieties.
+            Avoid overhead irrigation and allow sufficient aeration between plants
+            so foliage dries quickly.
+        </p>
+    </div>
+
+    <div class="card p-4">
+        <h5>Tomato Bacterial Spot</h5>
+        <p>
+            Bacterial spot is caused by four species of <i>Xanthomonas</i>
+            and occurs worldwide wherever tomatoes are grown.
+            Bacterial spot causes leaf and fruit spots, which leads to defoliation,
+            sun-scalded fruit and yield loss.
+        </p>
+
+        <p>
+            <b>Symptoms:</b><br>
+            Bacterial spot develops on seedlings and mature plants.
+            On seedlings, infections may cause severe defoliation.
+            On older plants, infections occur primarily on older leaves
+            and appear as water-soaked areas. Leaf spots turn from yellow
+            or light green to black or dark brown. Older spots are black,
+            slightly raised, superficial and measure up to 0.3 inch
+            (7.5 mm) in diameter.
+        </p>
+
+        <p>
+            <b>Treatment:</b><br>
+            1) Using pathogen-free seed and disease-free transplants.<br>
+            2) Avoiding sprinkler irrigation and cull piles near greenhouse
+            or field operations.<br>
+            3) Preventive sprays of copper help to manage bacterial spot.
+        </p>
+
+        <p>
+            <b>Prevention:</b><br>
+            Crop rotation can help prevent bacterial leaf spot.
+            Control of bacterial spot on greenhouse transplants is an
+            essential step for preventing spread of the leaf spot bacteria
+            in the field. Transplants with symptoms may be removed and
+            destroyed or treated with streptomycin.
+        </p>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    PROJECT KHETI KAKSHA BY TEAM CODESMASHERS
+</div>
+
+{% endblock %}

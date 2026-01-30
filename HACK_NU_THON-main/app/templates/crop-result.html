@@ -1,0 +1,89 @@
+{% extends 'layout.html' %}
+{% block body %}
+
+<style>
+  body {
+    background: linear-gradient(135deg, #cfd9df, #e2ebf0);
+  }
+
+  .result-container {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .result-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    padding: 50px 40px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+    text-align: center;
+    animation: fadeInUp 0.8s ease;
+    max-width: 500px;
+    width: 100%;
+  }
+
+  .result-card h1 {
+    font-size: 32px;
+    color: #2c3e50;
+    font-weight: bold;
+  }
+
+  .crop-name {
+    color: #27ae60;
+    font-size: 40px;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .sub-text {
+    font-size: 18px;
+    margin-top: 10px;
+    color: #555;
+  }
+
+  .btn-back {
+    margin-top: 30px;
+    padding: 12px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 12px;
+    background: #27ae60;
+    color: white;
+    transition: all 0.3s ease;
+    border: none;
+  }
+
+  .btn-back:hover {
+    background: #1e8449;
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+<div class="result-container">
+  <div class="result-card">
+    <h1>You should grow</h1>
+    <div class="crop-name">{{ prediction }}</div>
+    <p class="sub-text">This crop is best suited for your soil and climate 🌱</p>
+
+    <a href="{{ url_for('crop_recommend') }}" class="btn btn-back">
+      Try Another Prediction
+    </a>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,198 @@
+{% extends 'layout.html' %}
+{% block body %}
+
+<style>
+/* ===== Global Enhancements ===== */
+.section-title {
+    font-size: 38px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 50px;
+    color: #0a0a0a;
+}
+
+.soft-card {
+    background: #f6f3f3;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(1, 1, 1, 0.08);
+}
+
+/* ===== Hero Banner ===== */
+.hero {
+    height: 90vh;
+    position: relative;
+    overflow: hidden;
+}
+.hero video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    /*
+    background: rgba(19, 19, 19, 0.55);
+    */
+}
+.hero-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #0c0b0b;
+    text-align: center;
+}
+.hero-content h1 {
+    font-size: 64px;
+    letter-spacing: 6px;
+    font-weight: 800;
+    color: #080808;
+}
+.hero-content p {
+    max-width: 700px;
+    font-size: 20px;
+    margin-top: 20px;
+    opacity: 0.9;
+    color: #ece5e4;
+}
+
+/* ===== About ===== */
+.about-section img {
+    border-radius: 18px;
+}
+.about-section h3 {
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+.about-section ul {
+    padding-left: 20px;
+}
+.about-section ul li {
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+/* ===== Services ===== */
+.service-card {
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+    transition: all 0.4s ease;
+}
+.service-card:hover {
+    transform: translateY(-10px);
+}
+.service-card img {
+    height: 220px;
+    object-fit: cover;
+}
+.service-card .content {
+    padding: 25px;
+}
+.service-card h4 {
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+</style>
+
+<!-- HERO -->
+<section class="hero">
+    <video autoplay muted loop playsinline>
+        <source src="{{ url_for('static', filename='images/v1.mp4') }}" type="video/mp4">
+    </video>
+    <div class="hero-content">
+        <h1>Kheti Kaksha</h1>
+        <p>Smart farming decisions powered by technology, data & expert guidance.</p>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section py-5">
+    <div class="container">
+        <h2 class="section-title">About Us</h2>
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4">
+                <img src="{{ url_for('static', filename='images/core.png') }}" class="img-fluid">
+            </div>
+            <div class="col-lg-6">
+                <div class="soft-card">
+                    <h3>🌾 Namaste Farmers!</h3>
+                    <ul>
+                        <li>🩺 Doctor facility for your crops</li>
+                        <li>🌱 Expert farming advice</li>
+                        <li>🛒 1000+ agriculture products</li>
+                        <li>📖 Blogs to grow your farming skills</li>
+                    </ul>
+                    <h4 class="mt-4">🚀 Coming Soon</h4>
+                    <ul>
+                        <li>🎓 Farming tutorial classes</li>
+                        <li>🤝 Contract crop marketplace</li>
+                        <li>🛍 Reselling store with Meesho</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="section-title">Our Services</h2>
+        <div class="row">
+
+            <!-- Crop -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="{{ url_for('crop_recommend') }}">
+                    <div class="service-card">
+                        <img src="{{ url_for('static', filename='images/s3.jpg') }}" class="img-fluid">
+                        <div class="content">
+                            <h4>🌱 Crop Recommendation</h4>
+                            <p>Find the best crop based on soil, weather & location.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Store -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="{{ url_for('store_recommendation') }}">
+                    <div class="service-card">
+                        <img src="{{ url_for('static', filename='images/s2.jpg') }}" class="img-fluid">
+                        <div class="content">
+                            <h4>🛒 Agri Store</h4>
+                            <p>Buy fertilizers, pesticides & farming essentials.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Disease -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <a href="{{ url_for('disease_prediction') }}">
+                    <div class="service-card">
+                        <img src="{{ url_for('static', filename='images/s4.jpg') }}" class="img-fluid">
+                        <div class="content">
+                            <h4>🦠 Crop Disease Detection</h4>
+                            <p>Upload a leaf image & get instant treatment suggestions.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

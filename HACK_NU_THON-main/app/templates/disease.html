@@ -1,0 +1,160 @@
+{% extends 'layout.html' %} 
+
+{% block body %}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+  /* --- PAGE BACKGROUND --- */
+  body {
+    /* CHANGED: From heavy green gradient to soft, clean neutral */
+    background-color: #eff5f5;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  /* --- CARD STYLING --- */
+  .upload-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05); /* Softer shadow */
+    padding: 2.5rem;
+    margin-top: 3rem;
+    /* CHANGED: Added a green accent strip at the top instead of full color */
+    border-top: 5px solid #56ab2f; 
+  }
+
+  /* --- UPLOAD ZONE --- */
+  .upload-area {
+    /* Lighter, thinner border */
+    border: 2px dashed #a3d9a5; 
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    /* Very subtle background tint */
+    background-color: #fafdfa; 
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .upload-area:hover {
+    background-color: #f0fdf4;
+    border-color: #56ab2f;
+  }
+
+  /* Hide the actual file input */
+  #inputfile {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  /* Image Preview */
+  #preview-container {
+    display: none;
+    margin-top: 20px;
+  }
+
+  #output-image {
+    max-width: 100%;
+    max-height: 250px; /* Slightly smaller for cleaner look */
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    object-fit: cover;
+  }
+
+  /* --- BUTTONS --- */
+  .btn-predict {
+    background-color: #56ab2f;
+    border: none;
+    border-radius: 8px; /* Less rounded, more modern */
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+    width: 100%;
+    margin-top: 25px;
+    transition: background-color 0.3s, transform 0.2s;
+    box-shadow: 0 4px 6px rgba(86, 171, 47, 0.2);
+  }
+
+  .btn-predict:hover {
+    background-color: #458a25;
+    transform: translateY(-2px);
+  }
+
+  .title-text {
+    color: #333;
+    font-weight: 700;
+  }
+  
+  /* Helper to color the icon green */
+  .icon-green {
+      color: #56ab2f;
+  }
+</style>
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      
+      <div class="upload-card">
+        <div class="text-center mb-4">
+          <h2 class="title-text">Plant Disease Detector</h2>
+          <p class="text-muted">Upload a photo to get a diagnosis.</p>
+        </div>
+
+        <form action="#" method="post" enctype="multipart/form-data">
+          
+          <div class="upload-area">
+            <input type="file" name="file" id="inputfile" onchange="preview_image(event)" required>
+            
+            <div id="upload-label">
+              <i class="fas fa-leaf fa-3x icon-green mb-3"></i>
+              <h5 class="text-muted">Click or Drag Image Here</h5>
+            </div>
+            
+            <div id="preview-container">
+              <img id="output-image" alt="Plant Image Preview" />
+              <p class="text-muted mt-2 small">Click image to change</p>
+            </div>
+          </div>
+
+          <button class="btn btn-predict" type="submit">
+            Predict Disease
+          </button>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  function preview_image(event) {
+    var reader = new FileReader();
+    var imageField = document.getElementById("output-image");
+    var previewContainer = document.getElementById("preview-container");
+    var uploadLabel = document.getElementById("upload-label");
+
+    reader.onload = function () {
+      if (reader.readyState == 2) {
+        imageField.src = reader.result;
+        previewContainer.style.display = "block";
+        uploadLabel.style.display = "none";
+      }
+    }
+
+    if(event.target.files.length > 0) {
+      reader.readAsDataURL(event.target.files[0]);
+    }
+  }
+</script>
+
+{% endblock %}
